@@ -1,0 +1,190 @@
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import gsap from "gsap";
+
+// 🎥 Local video import
+import careerVideo from "../assets/video/946147-hd_1920_1080_30fps.mp4";
+
+// 🖼️ Local job images
+import img1 from "../assets/careers/html-css-collage-concept.jpg";
+import img2 from "../assets/careers/php-programming-html-coding-cyberspace-concept.jpg";
+import img3 from "../assets/careers/representations-user-experience-interface-design.jpg";
+import img4 from "../assets/careers/corporate-management-strategy-solution-branding-concept.jpg";
+
+export default function Careers() {
+  const heroRef = useRef(null);
+  const cardsRef = useRef([]);
+  const jobsRef = useRef([]);
+  const headingRef = useRef(null); // 🆕 Open Positions heading ref
+
+  useEffect(() => {
+    gsap.fromTo(
+      heroRef.current,
+      { y: -50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+    );
+
+    gsap.fromTo(
+      cardsRef.current,
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power2.out",
+        delay: 0.5,
+      }
+    );
+
+    gsap.fromTo(
+      jobsRef.current,
+      { x: -50, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.2,
+        ease: "power2.out",
+        delay: 1,
+      }
+    );
+
+    // 🆕 Open Positions Heading Animation
+    gsap.fromTo(
+      headingRef.current,
+      { scale: 0.8, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 1.2,
+        ease: "elastic.out(1, 0.5)",
+        delay: 0.8,
+      }
+    );
+  }, []);
+
+  return (
+    <section className="relative min-h-screen py-12 overflow-hidden">
+      {/* 🎥 Background Video Wrapper (Only for hero + benefits) */}
+      <div className="relative min-h-screen">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover -z-10"
+        >
+          <source src={careerVideo} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        {/* Dark overlay */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black/50 -z-10"></div>
+
+        {/* Hero Section */}
+        <div
+          ref={heroRef}
+          className="text-center max-w-4xl mx-auto pt-24 pb-16 px-6 text-white relative z-10"
+        >
+          <h1 className="text-5xl md:text-6xl font-extrabold">
+            Shape Your <span className="text-sky-400">Future</span> With Us
+          </h1>
+          <p className="text-lg mt-6">
+            At CodeMechanism Infotech, we’re building the next generation of
+            digital experiences. Join us and let’s innovate together.
+          </p>
+        </div>
+
+        {/* Benefits Section */}
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 px-6 mb-20 relative z-10">
+          {[
+            {
+              title: "🌎 Flexible Work",
+              desc: "Work remotely or from the office with flexible timings.",
+            },
+            {
+              title: "🚀 Career Growth",
+              desc: "We invest in your skills with training & mentorship.",
+            },
+            {
+              title: "💡 Creative Culture",
+              desc: "An environment where new ideas are encouraged & valued.",
+            },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              ref={(el) => (cardsRef.current[idx] = el)}
+              className="bg-white/90 backdrop-blur-lg rounded-2xl shadow-lg p-8 hover:shadow-2xl transition transform hover:-translate-y-2"
+            >
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                {item.title}
+              </h3>
+              <p className="text-gray-600">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Job Openings (No video background) */}
+      <div className="bg-gradient-to-r from-sky-50 to-sky-100 py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* 🆕 Animated Heading */}
+          <h2
+            ref={headingRef}
+            className="text-4xl font-bold text-center mb-12 text-gray-900"
+          >
+            Open Positions
+          </h2>
+
+          {/* Job Cards */}
+          <div className="grid md:grid-cols-2 gap-10">
+            {[
+              { role: "Frontend Developer", type: "Full-time", img: img1 },
+              { role: "Backend Developer", type: "Full-time", img: img2 },
+              { role: "UI/UX Designer", type: "Internship", img: img3 },
+              {
+                role: "Digital Marketing Specialist",
+                type: "Full-time",
+                img: img4,
+              },
+            ].map((job, idx) => (
+              <div
+                key={idx}
+                ref={(el) => (jobsRef.current[idx] = el)}
+                className="relative group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-500 cursor-pointer"
+              >
+                {/* 🖼️ Image with Zoom Effect */}
+                <img
+                  src={job.img}
+                  alt={job.role}
+                  className="w-full h-48 object-cover transform group-hover:scale-110 transition duration-700 ease-out"
+                />
+
+                {/* ✨ Dark Overlay on Hover */}
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+                {/* 📄 Job Info */}
+                <div className="p-6 relative z-10">
+                  <h3 className="text-2xl font-semibold text-sky-600 group-hover:text-sky-400 transition">
+                    {job.role}
+                  </h3>
+                  <p className="text-gray-500 text-sm mb-3">{job.type}</p>
+                  <p className="text-gray-600 mb-4 group-hover:text-gray-800 transition">
+                    Exciting opportunity to work with our innovative team.
+                  </p>
+                  <Link
+                    to="/apply"
+                    className="inline-block px-5 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 group-hover:scale-105 transition transform"
+                  >
+                    Apply Now
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
